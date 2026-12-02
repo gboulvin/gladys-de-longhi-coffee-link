@@ -13,5 +13,13 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the De'Longhi Coffee Link integration, created from the Gladys JavaScript template.
+- Cloud sign-in (Europe or Americas) and one device per coffee machine, with a "Connected to the cloud" sensor read at a configurable interval.
+- `machine_online` and `machine_offline` scene triggers, `refresh_machines` scene action and `machines_status` dashboard widget.
+- "Test the connection" configuration button.
+- Documentation, manifest texts and messages in English, French, German and Spanish.
+
+### Removed
+
+- The template's demo devices, weather driver, scenes, widget and tests.
 
 [Unreleased]: https://github.com/gboulvin/gladys-de-longhi-coffee-link/commits/main
