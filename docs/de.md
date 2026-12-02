@@ -1,6 +1,6 @@
 # De'Longhi Coffee Link
 
-De'Longhi Coffee Link-Integration für Gladys Assistant.
+Überwachen Sie Ihre WLAN-Kaffeemaschinen von De'Longhi in Gladys, über die Coffee Link-Cloud.
 
 ## Installation
 
@@ -10,12 +10,25 @@ De'Longhi Coffee Link-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Reiter **Konfiguration** und füllen Sie aus:
+
+- **Cloud-Region**: Europa oder Amerika, je nach Ihrem Coffee Link-Konto;
+- **E-Mail** und **Passwort**: Ihr Coffee Link-Konto;
+- **Cloud-App-ID** und **-Secret**: die der Coffee Link-App (Ayla Networks-Cloud). De'Longhi veröffentlicht sie nicht, Sie müssen sie selbst beschaffen;
+- **Aktualisierungsintervall**: wie oft die Cloud gelesen wird (mindestens eine Minute).
+
+Prüfen Sie das Konto mit **Verbindung testen** und speichern Sie.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Öffnen Sie die Erkennung der Integration: Jede Maschine Ihres Kontos wird als Gerät mit einem Sensor _Mit der Cloud verbunden_ angeboten. Der Status folgt der Cloud-Verbindung der Maschine und wird im Aktualisierungsintervall gelesen.
 
-## Hilfe
+## Szenen und Dashboards
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-de-longhi-coffee-link/issues).
+- **Auslöser**: _Maschine online_ und _Maschine offline_, mit Filter auf die Maschine und deren Namen als Variable.
+- **Aktion**: _Maschinen aktualisieren_ liest die Cloud sofort und liefert die Anzahl gefundener und online befindlicher Maschinen.
+- **Widget**: _Kaffeemaschinen_ zeigt den Verbindungsstatus jeder Maschine und eine Aktualisieren-Schaltfläche.
+
+## Einschränkungen
+
+Die Integration überwacht die Maschinen nur: Befehle (Zubereitung, Ein/Aus) nutzen ein proprietäres Protokoll und werden nicht unterstützt. Sie nutzt die Cloud der Coffee Link-App inoffiziell, De'Longhi kann sie ändern. Nur Cloud-Zugriff.

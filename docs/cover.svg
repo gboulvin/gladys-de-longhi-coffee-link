@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1a12"/>
+      <stop offset="1" stop-color="#14100d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- steam -->
+  <g fill="none" stroke="#c9a27a" stroke-width="8" stroke-linecap="round" opacity="0.8">
+    <path d="M330 160 q-22 -28 0 -56 q22 -28 0 -56"/>
+    <path d="M400 150 q-22 -28 0 -56 q22 -28 0 -56"/>
+    <path d="M470 160 q-22 -28 0 -56 q22 -28 0 -56"/>
+  </g>
+  <!-- cup and saucer -->
+  <path d="M290 200 h220 v70 a110 110 0 0 1 -220 0 z" fill="#f3e9dc"/>
+  <path d="M510 218 h26 a42 42 0 0 1 0 84 h-40" fill="none" stroke="#f3e9dc" stroke-width="16"/>
+  <ellipse cx="400" cy="396" rx="170" ry="22" fill="#c9a27a"/>
+  <path d="M290 200 h220 v22 h-220 z" fill="#6f4430"/>
+  <!-- cloud badge -->
+  <g transform="translate(400 300)" fill="#a8452d">
+    <circle cx="-26" cy="8" r="20"/>
+    <circle cx="0" cy="-6" r="28"/>
+    <circle cx="28" cy="8" r="20"/>
+    <rect x="-46" y="8" width="94" height="20" rx="10"/>
+  </g>
+  <text x="400" y="468" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="700" fill="#f3e9dc">De'Longhi Coffee Link</text>
+  <text x="400" y="506" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#c9a27a">Gladys Assistant</text>
+</svg>

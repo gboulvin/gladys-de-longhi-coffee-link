@@ -3,79 +3,142 @@
   "type": "device",
   "name": "De'Longhi Coffee Link",
   "description": {
-    "en": "Machines à café De'Longhi",
-    "fr": "Intégration De'Longhi Coffee Link pour Gladys Assistant.",
-    "de": "De'Longhi Coffee Link-Integration für Gladys Assistant.",
-    "es": "Integración de De'Longhi Coffee Link para Gladys Assistant."
+    "en": "Monitor your De'Longhi Coffee Link machines from Gladys",
+    "fr": "Suivez vos machines à café De'Longhi Coffee Link dans Gladys",
+    "de": "Überwachen Sie Ihre De'Longhi Coffee Link-Kaffeemaschinen in Gladys",
+    "es": "Supervise tus cafeteras De'Longhi Coffee Link desde Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-de-longhi-coffee-link:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-de-longhi-coffee-link/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
+      "description": {
+        "en": "Sign in with your Coffee Link account. The cloud app identifier and secret are the ones of the Coffee Link mobile app (Ayla Networks): De'Longhi does not publish them.",
+        "fr": "Connectez-vous avec votre compte Coffee Link. L'identifiant et le secret d'application cloud sont ceux de l'appli mobile Coffee Link (Ayla Networks) : De'Longhi ne les publie pas.",
+        "de": "Melden Sie sich mit Ihrem Coffee Link-Konto an. App-ID und App-Secret der Cloud sind die der Coffee Link-App (Ayla Networks): De'Longhi veröffentlicht sie nicht.",
+        "es": "Inicie sesión con su cuenta Coffee Link. El identificador y el secreto de la nube son los de la app móvil Coffee Link (Ayla Networks): De'Longhi no los publica."
+      }
+    },
+    {
+      "key": "region",
+      "type": "select",
+      "label": {
+        "en": "Cloud region",
+        "fr": "Région du cloud",
+        "de": "Cloud-Region",
+        "es": "Región de la nube"
+      },
+      "required": true,
+      "default": "eu",
+      "options": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "value": "eu",
+          "label": {
+            "en": "Europe",
+            "fr": "Europe",
+            "de": "Europa",
+            "es": "Europa"
+          }
+        },
+        {
+          "value": "us",
+          "label": {
+            "en": "Americas",
+            "fr": "Amériques",
+            "de": "Amerika",
+            "es": "América"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Never written to the logs.",
+        "fr": "Jamais écrit dans les logs.",
+        "de": "Wird nie in den Logs ausgegeben.",
+        "es": "Nunca se escribe en los registros."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "app_id",
+      "type": "string",
+      "label": {
+        "en": "Cloud app identifier",
+        "fr": "Identifiant d'application cloud",
+        "de": "Cloud-App-ID",
+        "es": "Identificador de app de la nube"
+      },
+      "required": true
+    },
+    {
+      "key": "app_secret",
+      "type": "secret",
+      "label": {
+        "en": "Cloud app secret",
+        "fr": "Secret d'application cloud",
+        "de": "Cloud-App-Secret",
+        "es": "Secreto de app de la nube"
+      },
+      "description": {
+        "en": "Never written to the logs.",
+        "fr": "Jamais écrit dans les logs.",
+        "de": "Wird nie in den Logs ausgegeben.",
+        "es": "Nunca se escribe en los registros."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +148,155 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "machine_online",
+      "label": {
+        "en": "Machine online",
+        "fr": "Machine en ligne",
+        "de": "Maschine online",
+        "es": "Máquina en línea"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A coffee machine just connected to the cloud.",
+        "fr": "Une machine à café vient de se connecter au cloud.",
+        "de": "Eine Kaffeemaschine hat sich gerade mit der Cloud verbunden.",
+        "es": "Una cafetera acaba de conectarse a la nube."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "machine",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Machine name",
+            "fr": "Nom de la machine",
+            "de": "Name der Maschine",
+            "es": "Nombre de la máquina"
+          }
+        }
+      ]
+    },
+    {
+      "key": "machine_offline",
+      "label": {
+        "en": "Machine offline",
+        "fr": "Machine hors ligne",
+        "de": "Maschine offline",
+        "es": "Máquina sin conexión"
+      },
+      "description": {
+        "en": "A coffee machine just lost its cloud connection.",
+        "fr": "Une machine à café vient de perdre sa connexion au cloud.",
+        "de": "Eine Kaffeemaschine hat die Cloud-Verbindung verloren.",
+        "es": "Una cafetera acaba de perder la conexión con la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Machine name",
+            "fr": "Nom de la machine",
+            "de": "Name der Maschine",
+            "es": "Nombre de la máquina"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_machines",
+      "label": {
+        "en": "Refresh the machines",
+        "fr": "Actualiser les machines",
+        "de": "Maschinen aktualisieren",
+        "es": "Actualizar las máquinas"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the cloud now and update the state of every machine.",
+        "fr": "Lit le cloud maintenant et met à jour l'état de chaque machine.",
+        "de": "Liest die Cloud jetzt und aktualisiert den Status jeder Maschine.",
+        "es": "Lee la nube ahora y actualiza el estado de cada máquina."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "machines",
+          "type": "number",
+          "label": {
+            "en": "Machines found",
+            "fr": "Machines trouvées",
+            "de": "Gefundene Maschinen",
+            "es": "Máquinas encontradas"
+          }
+        },
+        {
+          "key": "online",
+          "type": "number",
+          "label": {
+            "en": "Machines online",
+            "fr": "Machines en ligne",
+            "de": "Maschinen online",
+            "es": "Máquinas en línea"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "machines_status",
+      "label": {
+        "en": "Coffee machines",
+        "fr": "Machines à café",
+        "de": "Kaffeemaschinen",
+        "es": "Cafeteras"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Connection state of each machine, with a refresh button.",
+        "fr": "État de connexion de chaque machine, avec un bouton pour actualiser.",
+        "de": "Verbindungsstatus jeder Maschine, mit Aktualisieren-Schaltfläche.",
+        "es": "Estado de conexión de cada máquina, con un botón para actualizar."
+      },
+      "icon": "coffee",
+      "action_timeout_seconds": 30
     }
   ]
 }

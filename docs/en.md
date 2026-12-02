@@ -1,6 +1,6 @@
 # De'Longhi Coffee Link
 
-Machines à café De'Longhi
+Monitor your De'Longhi Wi-Fi coffee machines from Gladys, through the Coffee Link cloud.
 
 ## Installation
 
@@ -10,12 +10,25 @@ Machines à café De'Longhi
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Cloud region**: Europe or Americas, depending on your Coffee Link account;
+- **Email** and **Password**: your Coffee Link account;
+- **Cloud app identifier** and **secret**: those of the Coffee Link mobile app (Ayla Networks cloud). De'Longhi does not publish them, so you have to provide them yourself;
+- **Refresh interval**: how often the cloud is read (one minute minimum).
+
+Use **Test the connection** to check the account, then save.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open the integration's discovery screen: each machine of your account is offered as a device with a _Connected to the cloud_ sensor. The state follows the cloud connection of the machine, read at the refresh interval.
 
-## Help
+## Scenes and dashboards
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-de-longhi-coffee-link/issues).
+- **Triggers**: _Machine online_ and _Machine offline_, with a filter on the machine and the machine name as a variable.
+- **Action**: _Refresh the machines_ reads the cloud right away and returns the number of machines found and online.
+- **Widget**: _Coffee machines_ shows the connection state of each machine and a refresh button.
+
+## Limits
+
+The integration only monitors the machines: brewing and power commands use a proprietary protocol and are not supported. It relies on an unofficial use of the cloud used by the Coffee Link app, which De'Longhi may change. Access is cloud only.
