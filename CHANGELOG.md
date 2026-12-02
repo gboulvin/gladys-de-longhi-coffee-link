@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - First version of the De'Longhi Coffee Link integration, created from the Gladys JavaScript template.
@@ -22,4 +24,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather driver, scenes, widget and tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-de-longhi-coffee-link/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-de-longhi-coffee-link/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-de-longhi-coffee-link/releases/tag/v1.1.0

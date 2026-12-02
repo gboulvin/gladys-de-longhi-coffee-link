@@ -8,8 +8,8 @@
     "de": "Überwachen Sie Ihre De'Longhi Coffee Link-Kaffeemaschinen in Gladys",
     "es": "Supervise tus cafeteras De'Longhi Coffee Link desde Gladys"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-de-longhi-coffee-link:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-de-longhi-coffee-link:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-de-longhi-coffee-link/main/cover.png",
   "categories": ["appliances"],
